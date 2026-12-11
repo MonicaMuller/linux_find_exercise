@@ -81,10 +81,10 @@ I used `find -type f -empty` to locate all empty case files. The `-type f` optio
 
 **6. Most of these files are quite small, but there are 3 pretty large case files. Find the three files that are larger than 20k in size.**
 <p>
-<img src="" height="100%" width="100%"/>
+<img src="https://i.imgur.com/p6PNKAo.png" height="100%" width="100%"/>
 </p>
 
-Lorem ipsum
+I used `find -type f -size +20k` to locate regular files larger than 20 KB. The `-size` option filters files based on their size, the `+` indicates that the size must exceed the specified value, and `k` represents kilobytes. The output displayed all three case files that met the search criteria.
 
 <br />
 <br />
