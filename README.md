@@ -34,7 +34,7 @@ Welcome detective! The `Cases` folder contains a couple of thousand case files, 
 <img src="https://i.imgur.com/lm1je3P.png" height="100%" width="100%"/>
 </p>
 
-I used `find -type f -name "*closed*" | wc -l` to count the number of case files containing the lowercase word `closed` in their filenames. The `-type f` option restricted the search to regular files, while `-name` performed a case-sensitive search using wildcards to match filenames containing `closed` anywhere in the name. I then used the pipe operator (`|`) to pass the search results to `wc -l`, which counted the resulting lines. The output confirmed that 980 files matched the search criteria, as expected.
+I used `find -type f -name "*closed*" | wc -l` to count the number of case files containing the lowercase word `closed` in their filenames. The `-type f` option restricted the search to regular files, while `-name` performed a case-sensitive search using wildcards to match filenames containing `closed` anywhere in the name. I then used the pipe operator (`|`) to pass the search results to `wc -l`, which counted the resulting lines. The output confirmed that 980 files matched the search criteria.
 
 <br />
 <br />
@@ -44,7 +44,7 @@ I used `find -type f -name "*closed*" | wc -l` to count the number of case files
 <img src="https://i.imgur.com/6bK5NVG.png" height="100%" width="100%"/>
 </p>
 
-I used `find -type f -name "*CLOSED*"` to locate regular files containing the uppercase word `CLOSED` anywhere in their filenames. Since the `-name` option performs a case-sensitive search, only filenames containing the uppercase version of the word were matched. The output displayed all three matching case files, as expected.
+I used `find -type f -name "*CLOSED*"` to locate regular files containing the uppercase word `CLOSED` anywhere in their filenames. Since the `-name` option performs a case-sensitive search, only filenames containing the uppercase version of the word were matched. The output displayed all three matching case files.
 
 <br />
 <br />
@@ -54,7 +54,7 @@ I used `find -type f -name "*CLOSED*"` to locate regular files containing the up
 <img src="https://i.imgur.com/ozjYz3o.png" height="100%" width="100%"/>
 </p>
 
-I used `find -type f -iname "*closed*" | wc -l` to count all closed case files regardless of capitalization. Unlike the `-name` option used in the previous two tasks, `-iname` performs a case-insensitive search, allowing me to match filenames containing both `closed` and `CLOSED`. I then piped the search results to `wc -l`, which returned a total of 983 matching files, as expected.
+I used `find -type f -iname "*closed*" | wc -l` to count all closed case files regardless of capitalization. Unlike the `-name` option used in the previous two tasks, `-iname` performs a case-insensitive search, allowing me to match filenames containing both `closed` and `CLOSED`. I then piped the search results to `wc -l`, which returned a total of 983 matching files.
 
 <br />
 <br />
@@ -64,17 +64,17 @@ I used `find -type f -iname "*closed*" | wc -l` to count all closed case files r
 <img src="https://i.imgur.com/cvnalGp.png" height="100%" width="100%"/>
 </p>
 
-I used `find -type f -iname "*[13579]_open*" | wc -l` to count all open cases with odd-numbered case numbers. The bracket expression `[13579]` matches any one of the specified odd digits, while the surrounding pattern ensures that the digit appears immediately before `_open` in the filename. The `-iname` option made the search case-insensitive. I then piped the search results to `wc -l`, which returned a total of 519 matching files, as expected.
+I used `find -type f -iname "*[13579]_open*" | wc -l` to count all open cases with odd-numbered case numbers. The bracket expression `[13579]` matches any one of the specified odd digits, while the surrounding pattern ensures that the digit appears immediately before `_open` in the filename. The `-iname` option made the search case-insensitive. I then piped the search results to `wc -l`, which returned a total of 519 matching files.
 
 <br />
 <br />
 
 **5. Find the three empty cases.**
 <p>
-<img src="" height="100%" width="100%"/>
+<img src="https://i.imgur.com/SmYttf5.png" height="100%" width="100%"/>
 </p>
 
-Lorem ipsum
+I used `find -type f -empty` to locate all empty case files. The `-type f` option restricted the search to regular files, while `-empty` matched files containing zero bytes of data. The output displayed all three empty case files.
 
 <br />
 <br />
