@@ -61,10 +61,10 @@ I used `find -type f -iname "*closed*" | wc -l` to count all closed case files r
 
 **4. Get a count for the total number of *open* cases with odd-numbered case numbers (find the open cases that have a 1,3,5,7, or 9 as the last digit in their case number). You should get 519 cases.**
 <p>
-<img src="" height="100%" width="100%"/>
+<img src="https://i.imgur.com/cvnalGp.png" height="100%" width="100%"/>
 </p>
 
-Lorem ipsum
+I used `find -type f -iname "*[13579]_open*" | wc -l` to count all open cases with odd-numbered case numbers. The bracket expression `[13579]` matches any one of the specified odd digits, while the surrounding pattern ensures that the digit appears immediately before `_open` in the filename. The `-iname` option made the search case-insensitive. I then piped the search results to `wc -l`, which returned a total of 519 matching files, as expected.
 
 <br />
 <br />
