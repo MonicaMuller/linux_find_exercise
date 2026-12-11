@@ -4,15 +4,37 @@
 
 # Linux Exercise: Find
 
-In this exercise, I...
+In this exercise, I used the `find` command to locate and count files based on filename patterns, capitalization, file type, size, and modification timestamps, while combining search criteria and using pipelines to process the results.
 
 Credit to Colt Steele’s Udemy course, **The Linux Command Line Bootcamp: Beginner to Power User**, for providing both the exercise and the knowledge needed to complete it.
 <br />
 
-## The Commands
+## Commands, Options, and Shell Operators
 
-- `` — 
-  - `` — 
+### Commands & Options
+
+- `find` — Searches a directory hierarchy for files and directories that match specified criteria.
+  - `-type f` — Restricts search results to regular files.
+  - `-name` — Performs a case-sensitive filename search using a specified pattern.
+  - `-iname` — Performs a case-insensitive filename search using a specified pattern.
+  - `-empty` — Matches empty files and directories.
+  - `-size` — Matches files based on their size.
+    - `+` — Matches sizes greater than the specified value.
+    - `k` — Specifies size in units of kilobytes.
+  - `-newer <filename>` — Matches files with a modification timestamp more recent than that of the specified reference file.
+- `wc` — Counts lines, words, and bytes.
+  - `-l` — Displays the line count.
+- `man` — Displays the manual page for a command.
+
+### Filename Patterns
+
+- `*` — Matches zero or more characters.
+- `[ ]` — Matches exactly one character from the specified set.
+  - `[13579]` — Matches any one of the specified odd digits.
+
+### Shell Operators
+
+- `|` — Passes the standard output (stdout) of one command to the standard input (stdin) of the next command, forming a pipeline.
 
 ## The Exercise
 
@@ -101,12 +123,12 @@ I used `find -type f -size +150k -iname "*closed*"` to locate a closed case file
 
 **8. No one has touched these case files in years, or at least no one should have touched these files, but sadly some corrupt detective recently tampered with one of the files. Sometime today, he changed a single case from "closed" to "open" to spite an enemy of his. Find the one case that has been modified more recently than the `yesterday.txt` file. Watch the exercise intro video if you're confused! You may need to read the man pages to find the correct command.**
 <p>
-<img src="" height="100%" width="100%"/>
+<img src="https://i.imgur.com/HtUSJSv.png" height="100%" width="100%"/>
 </p>
 
-Lorem ipsum
+I first used `man find` to consult the manual page, where I learned that the `-newer` option compares modification timestamps against those of a reference file. I then used `find -type f -newer yesterday.txt` to locate regular files that had been modified more recently than `yesterday.txt`. The search returned only `case_2307_open.txt`, identifying it as the case file that had been tampered with in the exercise.
 
 <br />
 <br />
 
-✨ Lorem ipsum
+✨ I really enjoyed this exercise, especially the detective-themed scenario, which made learning the `find` command more engaging. It was interesting to discover how specific I could make my searches by combining different criteria, such as filename patterns, file sizes, and modification timestamps. I can see how useful this command will be when troubleshooting and working with large numbers of files in Linux.
