@@ -51,10 +51,10 @@ I used `find -type f -name "*CLOSED*"` to locate regular files containing the up
 
 **3. Get a total count of all closed cases that include "closed" in their name, uppercase or lowercase. You should get a count of 983!**
 <p>
-<img src="" height="100%" width="100%"/>
+<img src="https://i.imgur.com/ozjYz3o.png" height="100%" width="100%"/>
 </p>
 
-Lorem ipsum
+I used `find -type f -iname "*closed*" | wc -l` to count all closed case files regardless of capitalization. Unlike the `-name` option used in the previous two tasks, `-iname` performs a case-insensitive search, allowing me to match filenames containing both `closed` and `CLOSED`. I then piped the search results to `wc -l`, which returned a total of 983 matching files, as expected.
 
 <br />
 <br />
