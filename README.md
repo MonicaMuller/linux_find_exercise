@@ -31,10 +31,10 @@ Welcome detective! The `Cases` folder contains a couple of thousand case files, 
 
 **1. Using `find` (and another command), count the number of case files that include "closed", in lowercase, in their name. You should find *980* cases.**
 <p>
-<img src="" height="100%" width="100%"/>
+<img src="https://i.imgur.com/lm1je3P.png" height="100%" width="100%"/>
 </p>
 
-Lorem ipsum
+I used `find -type f -name "*closed*" | wc -l` to count the number of case files containing the lowercase word `closed` in their filenames. The `-type f` option restricted the search to regular files, while `-name` performed a case-sensitive search using wildcards to match filenames containing `closed` anywhere in the name. I then used the pipe operator (`|`) to pass the search results to `wc -l`, which counted the resulting lines. The output confirmed that 980 files matched the search criteria, as expected.
 
 <br />
 <br />
