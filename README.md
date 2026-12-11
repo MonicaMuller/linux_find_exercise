@@ -41,10 +41,10 @@ I used `find -type f -name "*closed*" | wc -l` to count the number of case files
 
 **2. Oh no, one of our new detectives labels his cases using "CLOSED" in all caps. Find the 3 cases that have "CLOSED" in their name.**
 <p>
-<img src="" height="100%" width="100%"/>
+<img src="https://i.imgur.com/6bK5NVG.png" height="100%" width="100%"/>
 </p>
 
-Lorem ipsum
+I used `find -type f -name "*CLOSED*"` to locate regular files containing the uppercase word `CLOSED` anywhere in their filenames. Since the `-name` option performs a case-sensitive search, only filenames containing the uppercase version of the word were matched. The output displayed all three matching case files, as expected.
 
 <br />
 <br />
