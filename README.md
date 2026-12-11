@@ -91,10 +91,10 @@ I used `find -type f -size +20k` to locate regular files larger than 20 KB. The 
 
 **7. Find the one case file that is larger than 150k and is closed.**
 <p>
-<img src="" height="100%" width="100%"/>
+<img src="https://i.imgur.com/M3xKoxB.png" height="100%" width="100%"/>
 </p>
 
-Lorem ipsum
+I used `find -type f -size +150k -iname "*closed*"` to locate a closed case file larger than 150 KB. By combining multiple search criteria within a single command, I restricted the results to regular files that exceeded the specified size **and** contained `closed` in their filenames, regardless of capitalization. The output returned `case_1503_closed.txt`, confirming that only one file met all three search criteria.
 
 <br />
 <br />
